@@ -49,6 +49,25 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
+  // Native `href="#id"` jumps happen synchronously right after the click,
+  // before React's effect above has a chance to clear the mobile menu's
+  // scroll lock — so the jump silently fails while the menu is open.
+  // Handle navigation manually: unlock scroll immediately, then scroll to
+  // the target once the menu's close animation has settled.
+  const handleMobileNavClick = (href: string) => (
+    event: React.MouseEvent<HTMLAnchorElement>,
+  ) => {
+    event.preventDefault();
+    setMenuOpen(false);
+    document.body.style.overflow = "";
+    window.setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 300);
+  };
+
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
@@ -145,7 +164,7 @@ export default function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={() => setMenuOpen(false)}
+                    onClick={handleMobileNavClick(link.href)}
                     className={`block rounded-lg px-3 py-2 text-base font-medium ${
                       activeHref === link.href
                         ? "bg-primary text-primary-foreground"
