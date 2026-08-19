@@ -67,7 +67,7 @@ export default function Hero() {
 
         <motion.div
           variants={item}
-          className="mt-4 h-9 text-xl font-medium text-muted sm:text-2xl"
+          className="mt-4 flex h-10 items-center justify-center text-xl font-medium text-muted sm:h-11 sm:text-2xl"
         >
           <AnimatePresence mode="wait">
             <motion.span
